@@ -7,6 +7,47 @@ npm run setup
 ## Claim Withdraw
 The following example demonstrates usage of many different scripts. Although here they are run with `npx truffle exec` they are also part of the node package and can be run with `npm run`.
 
+IN order to claim withdraws, you will need to ensure the database is correctly synchronized to match the following scenario
+
+A quick way to "prepare" you database is as follows in a python shell
+
+```python
+from pymongo import MongoClient
+client = MongoClient()
+db = client.test_db
+collection = db.withdraws
+
+new_posts = [
+    {
+        "accountId": 1,
+        "tokenId": 1,
+        "amount": 1,
+        "slot": 1,
+        "slotIndex": 0,
+        "valid": True
+    },
+    {
+        "accountId": 2,
+        "tokenId": 1,
+        "amount": 1,
+        "slot": 1,
+        "slotIndex": 1,
+        "valid": False
+    },
+    {
+        "accountId": 3,
+        "tokenId": 2,
+        "amount": 1,
+        "slot": 1,
+        "slotIndex": 2,
+        "valid": True
+    }
+]
+
+result = posts.insert_many(new_posts)
+```
+
+
 ```sh
 npx truffle exec scripts/deposit.js  1 1 1
 npx truffle exec scripts/deposit.js  1 2 1
