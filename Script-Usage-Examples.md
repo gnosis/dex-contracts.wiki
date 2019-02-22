@@ -52,13 +52,14 @@ result = posts.insert_many(new_posts)
 npx truffle exec scripts/deposit.js  1 1 1
 npx truffle exec scripts/deposit.js  1 2 1
 npx truffle exec scripts/mine_blocks.js  20
-npx truffle exec scripts/apply_deposits.js  0 0x0 0x0
-npx truffle exec scripts/apply_deposits.js  1 0x0 0x0
+npx truffle exec scripts/apply_deposits.js  0 0x0
+npx truffle exec scripts/apply_deposits.js  1 0x0
 npx truffle exec scripts/request_withdraw.js  1 1 1
-npx truffle exec scripts/request_withdraw.js  1 2 2
+npx truffle exec scripts/request_withdraw.js  1 1 1
+npx truffle exec scripts/request_withdraw.js  1 2 1
 npx truffle exec scripts/mine_blocks.js  20
 npx truffle exec scripts/apply_withdrawals.js  0 0x0 0x0
-npx truffle exec scripts/apply_withdrawals.js  0 0x39da249ab5f6f35898571f1351320f1042414ebfc22fa2666cfed72683d1e958 0x0
+npx truffle exec scripts/apply_withdrawals.js  1 0x39da249ab5f6f35898571f1351320f1042414ebfc22fa2666cfed72683d1e958 0x0
 # [Generic Claim]
 npx truffle exec scripts/claim_withdraw.js 1 1 1
 # [Invalid: Will fail]
