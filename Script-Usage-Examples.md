@@ -51,6 +51,7 @@ result = posts.insert_many(new_posts)
 ```sh
 npx truffle exec scripts/deposit.js  1 1 1
 npx truffle exec scripts/deposit.js  1 2 1
+npx truffle exec scripts/deposit.js  3 2 1
 npx truffle exec scripts/mine_blocks.js  20
 npx truffle exec scripts/apply_deposits.js  0 0x0
 npx truffle exec scripts/apply_deposits.js  1 0x0
