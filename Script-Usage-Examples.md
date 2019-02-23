@@ -55,13 +55,14 @@ npx truffle exec scripts/mine_blocks.js  20
 npx truffle exec scripts/apply_deposits.js  0 0x0
 npx truffle exec scripts/apply_deposits.js  1 0x0
 npx truffle exec scripts/request_withdraw.js  1 1 1
-npx truffle exec scripts/request_withdraw.js  1 1 1
-npx truffle exec scripts/request_withdraw.js  1 2 1
+npx truffle exec scripts/request_withdraw.js  2 1 1
+npx truffle exec scripts/request_withdraw.js  1 3 1
 npx truffle exec scripts/mine_blocks.js  20
 npx truffle exec scripts/apply_withdrawals.js  0 0x0 0x0
 npx truffle exec scripts/apply_withdrawals.js  1 0x4c90e21c23e2888ed383b709a30b1249f44f8540a8acf3679d821a1a3f16fbfd 0x0
-# [Generic Claim]
+# [Generic Claims]
 npx truffle exec scripts/claim_withdraw.js 1 1 1
+npx truffle exec scripts/claim_withdraw.js 1 3 2
 # [Invalid: Will fail]
 npx truffle exec scripts/claim_withdraw.js 1 1 2
 # [Double Claim: Will fail]
