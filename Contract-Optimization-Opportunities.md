@@ -9,8 +9,14 @@ rather than passing `(uint8, uint8, uint16, uint128, uint128)` then cropping and
 
 ## Remove Non-Fatal Validations
 
-Possible examples include validation of 
-- registered tokens
-- non-zero deposit amounts
-- etc...
+Possible examples in specific functions
+
+1. **placeSellOrder**
+- `buyToken != sellToken` is not fatal. Could be handled by the driver (via simply not passing such orders to the solver).
+
+- ensure requested tokens are registered. It wouldn't hurt to lift this validation, but then one would still need to ensure the requested `tokenID` does not exceed the `MAX_TOKENS`. This would cause IndexError complications in the external services. 
+
+2. **deposit**
+- reject deposit amounts of zero.
+
 
