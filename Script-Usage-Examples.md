@@ -69,3 +69,17 @@ npx truffle exec scripts/claim_withdraw.js 1 1 2
 # [Double Claim: Will fail]
 npx truffle exec scripts/claim_withdraw.js 1 1 1
 ```
+
+
+## Placing Limit Orders in Auction
+
+Note that script requires arguments - <accountId> <buyToken> <sellToken> <minBuy> <maxSell>
+```sh
+npm run sell-order 1 2 3 12 12
+npm run sell-order 1 3 2 22 20
+npm run sell-order 1 1 3 15 10
+npm run sell-order 1 1 2 180 15
+npm run sell-order 1 2 1 4 52
+npm run sell-order 1 3 1 20 280
+```
+
