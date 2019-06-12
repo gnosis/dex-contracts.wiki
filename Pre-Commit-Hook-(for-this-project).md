@@ -2,6 +2,8 @@ Copy the test below and paste into a file with this name
 
 `.../dex-contracts/.git/hooks/pre-commit`
 
+and make it executable `chmod +x .git/hooks/pre-commit`
+
 ```
 #!/bin/sh
 
