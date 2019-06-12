@@ -41,16 +41,9 @@ printf "\nJavascript validation completed!\n"
 
 printf "\nValidating Solidity:\n"
 
-# Check for eslint
-which solhint &> /dev/null
-if [[ "$?" == 1 ]]; then
-  echo "\t\033[41mPlease install solhint\033[0m"
-  exit 1
-fi
-
 for FILE in $STAGED_SOL_FILES
 do
-  solhint "$FILE"
+  npx solhint "$FILE"
 
   if [[ "$?" == 0 ]]; then
     printf "\t\033[32msolhint Passed: $FILE\033[0m"
