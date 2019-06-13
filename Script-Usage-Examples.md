@@ -83,3 +83,11 @@ npm run sell-order 1 2 1 4 52
 npm run sell-order 1 3 1 20 280
 ```
 
+
+## Place a standing order
+
+```bash
+# Place standing order in current Auction (accountId, buyToken, sellToken, minBuy, maxSell)
+truffle exec scripts/standing_order.js 0 1 2 12 12
+```
+
