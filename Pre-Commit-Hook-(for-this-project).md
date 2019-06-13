@@ -8,7 +8,7 @@ and make it executable `chmod +x .git/hooks/pre-commit`
 #!/bin/sh
 
 STAGED_JS_FILES=$(git diff --cached --name-only --diff-filter=ACM | grep ".jsx\{0,1\}$")
-STAGED_SOL_FILES=$(git diff --cached --name-only --diff-filter=ACM | grep ".sol")
+STAGED_SOL_FILES=$(git diff --cached --name-only --diff-filter=ACM | grep ".sol$")
 ESLINT="$(git rev-parse --show-toplevel)/node_modules/.bin/eslint"
 
 if [[ ("$STAGED_JS_FILES" = "") && ("$STAGED_SOL_FILES" = "") ]]; then
@@ -41,14 +41,33 @@ printf "\nJavascript validation completed!\n"
 
 printf "\nValidating Solidity:\n"
 
+# Check for eslint
+which solhint &> /dev/null
+if [[ "$?" == 1 ]]; then
+  echo "\t\033[41mPlease install solhint\033[0m"
+  exit 1
+fi
+
 for FILE in $STAGED_SOL_FILES
 do
-  npx solhint "$FILE"
+  solhint "$FILE"
 
   if [[ "$?" == 0 ]]; then
     printf "\t\033[32msolhint Passed: $FILE\033[0m"
   else
     printf "\t\033[41msolhint Failed: $FILE\033[0m"
+    PASS=false
+  fi
+done
+
+for FILE in $STAGED_SOL_FILES
+do
+  solium --file "$FILE"
+
+  if [[ "$?" == 0 ]]; then
+    printf "\t\033[32msolium Passed: $FILE\033[0m"
+  else
+    printf "\t\033[41msolium Failed: $FILE\033[0m"
     PASS=false
   fi
 done
