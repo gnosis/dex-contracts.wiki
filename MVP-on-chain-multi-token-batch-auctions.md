@@ -1,16 +1,14 @@
 **Batches**
 
-1. Batches run for 5 minutes. The timestep of a block defines implicitly the current batch number
+1. Batches run for 5 minutes. The timestamp of a block defines implicitly the current batch number
 2. During the current batch (n), the previous batch (n-1) can be solved. The n-1 is finalized once n+1 started.
 
 **Deposit and Withdrawl**
 
-3. Any user can deposit tokens any time. A deposit needs to only increase the balance for the current batch and not for the previous one that is currently in "solution submission period". This is implemented with a "pending amount" that is only valid from block "current". If there is a write access to balance in a batch n+1 "pending amount" is summed into the regular balance.
-
+3. Any user can deposit tokens any time. A deposit needs to only increase the balance for the current batch and not for the previous one that is currently in "solution submission period". This is implemented with a "pending amount" that is only valid from batch "current". If there is a write access to balance in a batch n+1 "pending amount" is summed into the regular balance.
 4. A withdrawal can be requested anytime. An amount and a "withdrawal batch" needs to be specified. Withdrawal batch number needs to be >= current. If the amount is accessed any time at or after "withdrawal batch" the withdrawal amount is deducted from the amount.
-
-5. A withdrawal request can be directly canceled/ reduced as long it is in the future or current block. Otherwise, it needs to create a new deposit (amount still pending)
-6. A withdrawal settlement can be made if n is > "withdrawal batch" (this can be done by any account)
+5. A withdrawal request can be directly canceled/reduced as long it is in the future or current batch. Otherwise, it needs to create a new deposit (amount still pending).
+6. A withdrawal settlement can be made if n is > "withdrawal batch" (this can be done by any account).
 
 **Orders**
 
@@ -19,14 +17,15 @@
 
 **Solution Submission**
 
-9. A solution can be submitted any time for batch n-1
+9. A solution can be submitted any time for batch n-1.
 10. A solution can first change prices of tokens and after that settle trades at those prices.
-11. If a solution is already submitted the previous solution will be rolled back if the new solution generates higher trade volume == overall fees
+11. If a solution is already submitted the previous solution will be rolled back if the new solution generates higher trade volume == overall fees.
 
 **Executing a solution:**
 
-12. potentially rollback of the previous solution
+12. Potentially rollback of the previous solution
 13. set all prices of tokens touched denominated in the reference/fee token
+
 For each order
 
 14. check that prices (after fees) are honored. Execute order at clearing prices - fee
