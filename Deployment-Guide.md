@@ -18,9 +18,11 @@ npx truffle run verify BatchExchange --network $NETWORK_NAME
 ```
 
 If last command (verifier) doesn't work, do it manually using the flattener:
- npx truffle-flattener contracts/BatchExchange.sol > flattend.txt
+```
+npx truffle-flattener contracts/BatchExchange.sol > flattend.txt
+```
 
- — commit new network.json file
+Commit new network.json file
 ```
 npm version patch -m “New deployment”
 npm publish
