@@ -53,12 +53,15 @@ npx truffle exec scripts/stablex/deposit.js --accountId=0 --tokenId=$TOKEN_ID --
 ```
 
 ### Token Addresses
+
+```
 DAI  - 0x6b175474e89094c44da98b954eedeac495271d0f
-
 TUSD - 0x0000000000085d4780B73119b644AE5ecd22b376
+USDC - 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48
 
-USDC - 
 
+
+```
 ### Placing Orders
 
 
