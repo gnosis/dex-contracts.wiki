@@ -22,7 +22,7 @@ If last command (verifier) doesn't work, do it manually using the flattener:
 npx truffle-flattener contracts/BatchExchange.sol > flattend.txt
 ```
 
-Commit new network.json file
+Commit new network.json file and then bump npm package:
 ```
 npm version patch -m “New deployment”
 npm publish
