@@ -97,3 +97,10 @@ npx truffle exec scripts/stablex/place_order.js --accountId=0 --buyToken=3 --sel
 
 npx truffle exec scripts/stablex/place_order.js --accountId=0 --buyToken=4 --sellToken=3 --minBuy=102 --maxSell=100000000000000 --validFor=2000 --network $NETWORK_NAME
 ```
+
+### OWL liquidity
+
+Use the script ensure_owl_liquidity for automatic OWL liquidity provision for all tokens:
+```
+ npx truffle exec scripts/stablex/ensure_owl_liquidity.js --network $NETWORK_NAME
+```
