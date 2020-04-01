@@ -2,11 +2,12 @@
 
 Setup your personalized local environment:
 ```
- export NETWORK_NAME=mainnet
- export GAS_PRICE_GWEI=13
- export PK=$YOUR_PRIVATE_KEY
+export NETWORK_NAME=mainnet
+export GAS_PRICE_GWEI=13
+ export PK=<your private key goes here>
+ export MY_ETHERSCAN_API_KEY=<your private Etherscan API key goes here>
 ```
-Note the space before the private key export ensures that this will not be recorded in your bash history.
+Note the space before the private key exports ensures that the line will not be recorded in your bash history.
 ```
 # clear build directory
 rm -r build
