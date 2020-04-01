@@ -12,7 +12,7 @@ Note the space before the private key export ensures that this will not be recor
 rm -r build
 npx truffle compile
 npm run networks-inject
-npx truffle migrate --reset --network $NETWORK_NAME --onlyMigrateStableX=true 
+npx truffle migrate --reset --network $NETWORK_NAME
 npm run networks-extract
 npx truffle run verify BatchExchange --network $NETWORK_NAME
 ```
